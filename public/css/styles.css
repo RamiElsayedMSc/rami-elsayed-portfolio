@@ -388,3 +388,9 @@ footer a {
     transition: none;
   }
 }
+
+.contact-links {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
