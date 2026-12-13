@@ -3,10 +3,15 @@
   flex-wrap: wrap;
   align-items: flex-start;
   gap: clamp(1rem, 4vw, 3rem);
+}
+
+.work-feature,
+.work-highlight {
   padding: clamp(1rem, 2.75vw, 2rem);
 }
 
 .work-feature + .work-feature,
+.work-highlight,
 .work-notes {
   margin-top: var(--gap);
 }
@@ -20,8 +25,15 @@
   font-size: clamp(1.25rem, 2vw, 1.65rem);
 }
 
-.work-copy p {
+.work-copy h3 + p {
   margin-top: .65rem;
+}
+
+.work-skill {
+  margin: 0 0 .3rem;
+  color: var(--secondary);
+  font-size: .875rem;
+  font-weight: 650;
 }
 
 .work-details {

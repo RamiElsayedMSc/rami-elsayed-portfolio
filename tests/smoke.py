@@ -26,7 +26,10 @@ def check(url):
         work = page.get_by_role("region", name="Selected work", exact=True)
         stories = work.get_by_role("article").all()
         assert len(stories) == 2
-        assert stories[0].get_by_role("heading", name="Warehouse shipping reports").is_visible()
+        assert stories[0].get_by_role("heading", name="Depot-level shipping counts").is_visible()
+        assert stories[1].get_by_role("heading", name="Comparing two days of warehouse activity").is_visible()
+        diagnostics = work.get_by_role("region", name="Tracing a failed message")
+        assert diagnostics.get_by_text("Azure diagnostics", exact=True).is_visible()
         page.keyboard.press("Tab")
         page.keyboard.press("Enter")
         assert page.locator("main:focus").count() == 1

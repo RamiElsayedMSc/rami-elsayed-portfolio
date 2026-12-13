@@ -1,12 +1,13 @@
 <article class="card work-feature" aria-labelledby="dashboard-title">
   <div class="work-copy">
-    <h3 id="dashboard-title">Refurbished-items dashboard</h3>
-    <p>I built a dashboard that let warehouse teams compare hourly activity and daily totals for two days.</p>
+    <p class="work-skill">.NET API design</p>
+    <h3 id="dashboard-title">Comparing two days of warehouse activity</h3>
+    <p>I built a dashboard for refurbished items. One API response carried both days’ hourly figures, daily totals and the difference between them.</p>
     <dl class="work-details">
-      <dt>Design decision</dt>
-      <dd>I reviewed the query plan in SSMS and kept the aggregation in SQL Server. One API response carried the figures for the chart and summary card.</dd>
+      <dt>Where to aggregate</dt>
+      <dd>I checked the query plan in SSMS and kept the hourly and daily aggregations in SQL Server.</dd>
       <dt>Verification</dt>
-      <dd>I compared the totals displayed in Google Charts with the results of a SQL query for the same dates.</dd>
+      <dd>I checked the dashboard totals against a SQL query for the same dates.</dd>
     </dl>
   </div>
   <figure class="work-visual" aria-labelledby="dashboard-flow-caption">
