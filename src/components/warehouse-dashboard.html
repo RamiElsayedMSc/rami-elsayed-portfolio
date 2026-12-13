@@ -2,7 +2,7 @@
   <div class="work-copy">
     <p class="work-skill">.NET API design</p>
     <h3 id="dashboard-title">Comparing two days of warehouse activity</h3>
-    <p>I built a dashboard for refurbished items. One API response carried both days’ hourly figures, daily totals and the difference between them.</p>
+    <p>I built a refurbished-items dashboard so warehouse teams could compare today’s output with yesterday or the same day last week.</p>
     <dl class="work-details">
       <dt>Where to aggregate</dt>
       <dd>I checked the query plan in SSMS and kept the hourly and daily aggregations in SQL Server.</dd>
@@ -14,7 +14,7 @@
     <figcaption id="dashboard-flow-caption">How the dashboard data flowed</figcaption>
     <ol class="data-flow">
       <li><strong>SQL Server</strong><span>Aggregated the hourly and daily figures</span></li>
-      <li><strong>.NET API</strong><span>Returned the figures and difference in one response</span></li>
+      <li><strong>.NET API</strong><span>Returned both days’ hourly figures, totals and the difference in one response</span></li>
       <li><strong>Google Charts</strong><span>Displayed the two days side by side</span></li>
     </ol>
   </figure>

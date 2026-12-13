@@ -27,17 +27,19 @@
 
 .work-copy h3 + p {
   margin-top: .65rem;
+  max-width: 65ch;
 }
 
 .work-skill {
   margin: 0 0 .3rem;
   color: var(--secondary);
-  font-size: .875rem;
+  font-size: .9375rem;
   font-weight: 650;
 }
 
 .work-details {
-  margin: .85rem 0 0;
+  max-width: 65ch;
+  margin: 1rem 0 0;
 }
 
 .work-details dt,
