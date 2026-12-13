@@ -12,8 +12,8 @@ Open http://localhost:8000. No build step or JavaScript dependencies are require
 
 - Edit content and links in `public/index.html`.
 - Change colours, spacing and responsive layouts in `public/css/styles.css`.
-- The decorative timeline graphic lives in `public/js/graphics.js`.
-  Navigation and expandable sections work without JavaScript.
+- The portfolio is plain HTML and CSS. The introduction cards stack on
+  narrow screens and the experience table stays readable without scrolling sideways.
 - Replace `public/assets/documents/Rami_Elsayed_CV.pdf` with the public CV.
   Check the PDF for private contact details before committing it.
 
