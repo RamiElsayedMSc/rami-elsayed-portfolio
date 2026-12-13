@@ -9,12 +9,6 @@
   border-bottom: 1px solid var(--border);
 }
 
-.experience-card > header p {
-  margin-top: .25rem;
-  color: var(--secondary);
-  font-size: .875rem;
-}
-
 .experience-card dl {
   margin: 0;
   padding: 1rem 1.2rem 1.2rem;

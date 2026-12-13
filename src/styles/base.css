@@ -1,6 +1,9 @@
 :root {
-  color-scheme: light;
-  --page: #f6f6f5;
+  color-scheme: dark;
+  --page: #000;
+  --page-ink: #f7f7f7;
+  --page-secondary: #c6c6c6;
+  --page-border: #353535;
   --card: #fff;
   --surface: #f3f3f2;
   --ink: #171717;
@@ -23,7 +26,7 @@ html {
 body {
   margin: 0;
   background: var(--page);
-  color: var(--ink);
+  color: var(--page-ink);
   font: 1rem/1.65 system-ui, sans-serif;
 }
 
@@ -54,7 +57,7 @@ a:hover {
 }
 
 a:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
@@ -87,6 +90,8 @@ a:focus-visible {
 }
 
 .card {
+  color-scheme: light;
+  color: var(--ink);
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -106,7 +111,10 @@ a:focus-visible {
   font-size: .875rem;
 }
 
-.skills p,
+.skills p {
+  color: var(--page-secondary);
+}
+
 .project-status {
   color: var(--secondary);
 }
