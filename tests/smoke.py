@@ -23,10 +23,10 @@ def check(url):
         assert page.locator("h1").inner_text() == "Rami Elsayed"
         assert page.locator("link[rel=stylesheet]").evaluate("el => !!el.sheet")
         assert page.locator(".intro > .card").count() == 2
-        experience = page.get_by_role("region", name="Experience", exact=True)
-        cards = experience.get_by_role("article").all()
-        assert len(cards) == 5
-        assert cards[0].get_by_role("heading", name="Warehouse reporting dashboard").is_visible()
+        work = page.get_by_role("region", name="Selected work", exact=True)
+        stories = work.get_by_role("article").all()
+        assert len(stories) == 2
+        assert stories[0].get_by_role("heading", name="Warehouse shipping reports").is_visible()
         page.keyboard.press("Tab")
         page.keyboard.press("Enter")
         assert page.locator("main:focus").count() == 1
@@ -36,12 +36,20 @@ def check(url):
             link.click()
             assert page.url.endswith(target) and page.locator(target).count() == 1
 
-        for width, columns in ((320, 1), (390, 1), (720, 1), (721, 2), (1088, 2), (1089, 3), (1440, 3), (1920, 3)):
+        sample = work.get_by_text("Run sample report", exact=True)
+        results = work.get_by_role("table", name="Sample counts for Depot A")
+        assert not results.is_visible()
+        sample.press("Enter")
+        assert results.get_by_role("rowheader", name="International").is_visible()
+        sample.press("Space")
+        assert not results.is_visible()
+
+        for width in (320, 390, 720, 721, 1088, 1089, 1440, 1920):
             page.set_viewport_size({"width": width, "height": 844})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
             identity = page.locator(".identity-card").bounding_box()
             bio = page.locator(".bio-card").bounding_box()
-            bounds = [card.bounding_box() for card in cards]
+            bounds = [story.bounding_box() for story in stories]
             if width <= 720:
                 assert bio["y"] >= identity["y"] + identity["height"], width
                 assert abs(identity["x"] - bio["x"]) < 1, width
@@ -49,11 +57,11 @@ def check(url):
                 assert bio["x"] >= identity["x"] + identity["width"], width
                 assert abs(identity["y"] - bio["y"]) < 1, width
             assert bounds[0]["y"] >= bio["y"] + bio["height"], width
-            assert sum(abs(box["y"] - bounds[0]["y"]) < 1 for box in bounds) == columns, width
+            assert bounds[1]["y"] >= bounds[0]["y"] + bounds[0]["height"], width
             assert all(box["x"] >= 0 and box["x"] + box["width"] <= width for box in bounds), width
             if width <= 1440:
                 assert bounds[0]["x"] <= 25, width
-            print(f"Layout passed at {width}px ({columns} experience columns)")
+            print(f"Layout passed at {width}px")
 
         assert page.get_by_role("navigation").get_by_role("link", name="Contact", exact=True).get_attribute("href") == "mailto:rami@ramielsayed.com"
         assert page.get_by_role("link", name="GitHub", exact=True).get_attribute("href") == "https://github.com/RamiElsayedMSc"
@@ -66,7 +74,7 @@ def check(url):
         assert download.value.path().read_bytes() == (DIST / CV).read_bytes()
         assert not errors, errors
         browser.close()
-        print("Navigation, keyboard controls and CV passed")
+        print("Navigation, sample report, keyboard controls and CV passed")
 
 
 if __name__ == "__main__":

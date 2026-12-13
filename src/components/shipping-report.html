@@ -1,0 +1,33 @@
+<article class="card work-feature" aria-labelledby="shipping-title">
+  <div class="work-copy">
+    <h3 id="shipping-title">Warehouse shipping reports</h3>
+    <p>Managers used these reports to verify how many items warehouse operatives processed for local and international shipping.</p>
+    <dl class="work-details">
+      <dt>Report workflow</dt>
+      <dd>Managers selected a date, warehouse and type before pressing Run to retrieve the report.</dd>
+      <dt>My contribution</dt>
+      <dd>I adjusted the SQL queries to return counts for specific depots within a warehouse.</dd>
+    </dl>
+  </div>
+  <figure class="work-visual" aria-labelledby="shipping-demo-caption">
+    <figcaption id="shipping-demo-caption">Recreated workflow with fictional data</figcaption>
+    <dl class="report-filters" aria-label="Sample filters">
+      <div><dt>Date</dt><dd>12 Dec</dd></div>
+      <div><dt>Warehouse</dt><dd>Site A</dd></div>
+      <div><dt>Type</dt><dd>All types</dd></div>
+    </dl>
+    <details class="report-sample">
+      <summary>Run sample report</summary>
+      <table>
+        <caption>Sample counts for Depot A</caption>
+        <thead>
+          <tr><th scope="col">Shipping</th><th scope="col">Items processed</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Local</th><td>128</td></tr>
+          <tr><th scope="row">International</th><td>74</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </figure>
+</article>

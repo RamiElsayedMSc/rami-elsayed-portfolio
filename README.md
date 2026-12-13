@@ -17,8 +17,8 @@ The build uses Node.js and its standard library. The browser receives plain HTML
 ## Maintain the site
 
 - Edit the page structure in `src/index.html` and the copy in `src/components/`.
-- Edit colours, spacing and layout in `src/styles/`. Flexbox wraps the experience
-  cards into three, two or one column depending on available width.
+- Edit colours, spacing and layout in `src/styles/`. Flexbox places the case-study
+  illustrations alongside the text when there is room and stacks them on small screens.
 - Replace `src/assets/documents/Rami_Elsayed_CV.pdf` with the public CV.
   Check the PDF for private contact details before committing it.
 - Run the build after editing the source. The generated site is in `dist/`.
@@ -35,7 +35,7 @@ python tests/smoke.py
 ```
 
 To check a deployment, append its full HTTPS URL to the final command.
-The suite checks eight viewport widths, section navigation, keyboard interaction,
+The suite checks eight viewport widths, the sample shipping report, section navigation, keyboard interaction,
 JavaScript errors and the downloaded PDF against the repository copy.
 
 ## Deploy
