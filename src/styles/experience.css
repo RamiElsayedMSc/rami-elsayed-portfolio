@@ -1,0 +1,46 @@
+.experience-card {
+  flex: 1 1 30%;
+  overflow: hidden;
+}
+
+.experience-card > header {
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.experience-card > header p {
+  margin-top: .25rem;
+  color: var(--secondary);
+  font-size: .875rem;
+}
+
+.experience-card dl {
+  margin: 0;
+  padding: 1rem 1.2rem 1.2rem;
+}
+
+.experience-card dt {
+  font-size: .925rem;
+  font-weight: 700;
+}
+
+.experience-card dd {
+  margin: .2rem 0 0;
+}
+
+.experience-card dd + dt {
+  margin-top: .8rem;
+}
+
+@media (max-width: 68rem) {
+  .experience-card {
+    flex-basis: 45%;
+  }
+}
+
+@media (max-width: 45rem) {
+  .experience-card {
+    flex-basis: 100%;
+  }
+}

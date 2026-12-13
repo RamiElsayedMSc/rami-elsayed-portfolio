@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light;
+  --page: #f6f6f5;
+  --card: #fff;
+  --surface: #f3f3f2;
+  --ink: #171717;
+  --secondary: #3f3f3f;
+  --border: #dededb;
+  --shadow: 0 2px 4px rgb(0 0 0 / 3%), 0 12px 28px rgb(0 0 0 / 5%);
+  --radius: .5rem;
+  --gap: clamp(.85rem, 1.5vw, 1.25rem);
+  --gutter: clamp(.75rem, 1.7vw, 1.5rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1.25rem;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.65 system-ui, sans-serif;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: .2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.page {
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.page-section {
+  margin-top: clamp(2.15rem, 4vw, 3.25rem);
+}
+
+.page-section > h2 {
+  margin-bottom: 1rem;
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.columns > * {
+  min-width: 0;
+}
+
+.two-columns > * {
+  flex: 1 1 45%;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.note {
+  padding: 1.25rem 1.4rem;
+}
+
+.note p {
+  margin-top: .8rem;
+}
+
+.note .project-status {
+  margin-top: .35rem;
+  font-size: .875rem;
+}
+
+.skills p,
+.project-status {
+  color: var(--secondary);
+}
+
+@media (max-width: 45rem) {
+  .two-columns > * {
+    flex-basis: 100%;
+  }
+}

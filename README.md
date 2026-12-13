@@ -5,34 +5,41 @@ Azure services and my MSc in Data Science and Artificial Intelligence.
 
 ## Preview
 
-Run `python -m http.server 8000 --directory public` from the repository root.
-Open http://localhost:8000. No build step or JavaScript dependencies are required.
+Run these commands from the repository root, then open http://localhost:8000.
+
+```sh
+node build.mjs
+python -m http.server 8000 --directory dist
+```
+
+The build uses Node.js and its standard library. The browser receives plain HTML and CSS.
 
 ## Maintain the site
 
-- Edit content and links in `public/index.html`.
-- Change colours, spacing and responsive layouts in `public/css/styles.css`.
-- The portfolio is plain HTML and CSS. The introduction cards stack on
-  narrow screens and the experience table stays readable without scrolling sideways.
-- Replace `public/assets/documents/Rami_Elsayed_CV.pdf` with the public CV.
+- Edit the page structure in `src/index.html` and the copy in `src/components/`.
+- Edit colours, spacing and layout in `src/styles/`. Flexbox wraps the experience
+  cards into three, two or one column depending on available width.
+- Replace `src/assets/documents/Rami_Elsayed_CV.pdf` with the public CV.
   Check the PDF for private contact details before committing it.
+- Run the build after editing the source. The generated site is in `dist/`.
 
 ## Test
 
 Use Python 3.12 in a virtual environment. From the repo root run:
 
 ```sh
+node build.mjs
 python -m pip install -r tests/requirements.txt
 python -m playwright install chromium
 python tests/smoke.py
 ```
 
 To check a deployment, append its full HTTPS URL to the final command.
-The suite checks six viewport widths, section navigation, keyboard interaction,
+The suite checks eight viewport widths, section navigation, keyboard interaction,
 JavaScript errors and the downloaded PDF against the repository copy.
 
 ## Deploy
 
 Connect the repository to Netlify and select `main` for production.
-Leave the build command empty. The publish directory and redirect for the
-original CV address are defined in `netlify.toml`. Only `public/` is served.
+`netlify.toml` defines the build command, the `dist/` publish directory and the
+redirect for the original CV address.
