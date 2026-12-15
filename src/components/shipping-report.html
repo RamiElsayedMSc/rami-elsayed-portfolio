@@ -1,0 +1,32 @@
+<article class="card work-feature" aria-labelledby="shipping-title">
+  <div class="work-copy">
+    <p class="work-skill">SQL reporting</p>
+    <h3 id="shipping-title">Depot-level shipping counts</h3>
+    <p>I adapted the SQL Server queries behind local and international shipping reports so warehouse managers could verify item counts for specific depots.</p>
+    <dl class="work-details">
+      <dt>When to load the report</dt>
+      <dd>I added a Run button so managers could set the date, warehouse and type before fetching counts.</dd>
+    </dl>
+  </div>
+  <figure class="work-visual" aria-labelledby="shipping-demo-caption">
+    <figcaption id="shipping-demo-caption">Recreated workflow with fictional data</figcaption>
+    <dl class="report-filters" aria-label="Sample filters">
+      <div><dt>Date</dt><dd>12 Dec</dd></div>
+      <div><dt>Warehouse</dt><dd>Site A</dd></div>
+      <div><dt>Type</dt><dd>All types</dd></div>
+    </dl>
+    <details class="report-sample">
+      <summary>Run sample report</summary>
+      <table>
+        <caption>Sample counts for Depot A</caption>
+        <thead>
+          <tr><th scope="col">Shipping</th><th scope="col">Items processed</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Local</th><td>128</td></tr>
+          <tr><th scope="row">International</th><td>74</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </figure>
+</article>

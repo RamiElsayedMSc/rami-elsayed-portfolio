@@ -1,0 +1,170 @@
+.work-feature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+
+.work-feature,
+.work-highlight {
+  padding: clamp(1rem, 2.75vw, 2rem);
+}
+
+.work-feature + .work-feature,
+.work-highlight,
+.work-notes {
+  margin-top: var(--gap);
+}
+
+.work-copy {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.work-copy h3 {
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+}
+
+.work-copy h3 + p {
+  margin-top: .65rem;
+  max-width: 65ch;
+}
+
+.work-skill {
+  margin: 0 0 .3rem;
+  color: var(--secondary);
+  font-size: .9375rem;
+  font-weight: 650;
+}
+
+.work-details {
+  max-width: 65ch;
+  margin: 1rem 0 0;
+}
+
+.work-details dt,
+.work-notes dt {
+  font-weight: 700;
+}
+
+.work-details dd,
+.work-notes dd {
+  margin: .1rem 0 0;
+}
+
+.work-details dd + dt {
+  margin-top: .6rem;
+}
+
+.work-visual {
+  flex: 1 1 21rem;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.85rem, 2.2vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.work-visual figcaption {
+  font-weight: 700;
+}
+
+.report-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .8rem 0 1rem;
+}
+
+.report-filters > div {
+  flex: 1 1 5rem;
+  min-width: 0;
+  padding: .45rem .55rem;
+  border: 1px solid var(--border);
+  border-radius: .3rem;
+  background: var(--card);
+}
+
+.report-filters dt {
+  color: var(--secondary);
+  font-size: .8rem;
+}
+
+.report-filters dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.report-sample summary {
+  width: fit-content;
+  padding: .5rem .75rem;
+  border-radius: .4rem;
+  background: var(--ink);
+  color: var(--card);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.report-sample summary:focus-visible,
+.work-notes summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.report-sample table {
+  width: 100%;
+  margin-top: .75rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.report-sample caption {
+  padding-bottom: .4rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.report-sample th,
+.report-sample td {
+  padding: .35rem .45rem;
+  border-bottom: 1px solid var(--border);
+  font-size: .9rem;
+}
+
+.report-sample th:last-child,
+.report-sample td {
+  text-align: right;
+}
+
+.data-flow {
+  padding-left: 1.35rem;
+  margin: .75rem 0 0;
+}
+
+.data-flow li + li {
+  margin-top: .6rem;
+}
+
+.data-flow span {
+  display: block;
+  color: var(--secondary);
+}
+
+.work-notes {
+  padding: .75rem 1rem;
+}
+
+.work-notes summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.work-notes dl {
+  margin: 1rem 0 .25rem;
+}
+
+.work-notes dl > div {
+  flex: 1 1 17rem;
+}
