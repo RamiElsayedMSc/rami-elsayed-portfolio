@@ -22,7 +22,13 @@ def check(url):
         assert page.goto(url).ok
         assert page.locator("h1").inner_text() == "Rami Elsayed"
         assert page.locator("link[rel=stylesheet]").evaluate("el => !!el.sheet")
-        assert page.evaluate("typeof drawExperienceBackdrop === 'function'")
+        assert page.locator("canvas").count() == 0
+        assert "BIRMINGHAM, UK" not in page.locator("header").inner_text()
+        assert page.locator("#experience .job").count() == 2
+        assert page.locator("#experience .job").first.evaluate("el => getComputedStyle(el, '::before').content") == "none"
+        assert page.locator("#experience .job").first.evaluate("el => getComputedStyle(el, '::after').content") == "none"
+        for button in page.locator(".pill, .btn").all():
+            assert button.evaluate("el => parseFloat(getComputedStyle(el).borderRadius)") <= 6
         page.keyboard.press("Tab")
         page.keyboard.press("Enter")
         assert page.locator("main:focus").count() == 1
@@ -32,15 +38,26 @@ def check(url):
             link.click()
             assert page.url.endswith(target) and page.locator(target).count() == 1
 
-        for width in (320, 390, 768, 930, 931, 1440):
+        for width in (320, 390, 768, 930, 931, 1280, 1440, 1920):
             page.set_viewport_size({"width": width, "height": 844})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
-            bio = page.locator("header > div").bounding_box()
-            timeline = page.locator("#experience").bounding_box()
+            identity = page.locator(".identity-card").bounding_box()
+            bio = page.locator(".bio-card").bounding_box()
+            experience = page.locator(".experience-card").bounding_box()
             if width <= 930:
-                assert timeline["y"] >= bio["y"] + bio["height"]
+                assert bio["y"] >= identity["y"] + identity["height"]
+                assert abs(bio["x"] - identity["x"]) <= 1
+                assert abs(bio["width"] - identity["width"]) <= 1
             else:
-                assert timeline["x"] >= bio["x"] + bio["width"]
+                assert bio["x"] >= identity["x"] + identity["width"]
+                assert abs(bio["y"] - identity["y"]) <= 1
+                assert abs(bio["height"] - identity["height"]) <= 1
+                assert abs(bio["width"] - identity["width"]) <= 1
+            assert experience["y"] >= bio["y"] + bio["height"]
+            assert abs(experience["x"] - identity["x"]) <= 1
+            assert abs(experience["x"] + experience["width"] - bio["x"] - bio["width"]) <= 1
+            if width <= 1440:
+                assert identity["x"] <= 25, (width, identity["x"])
             print(f"Layout passed at {width}px")
 
         summaries = page.locator("summary").all()
