@@ -22,6 +22,8 @@ def check(url):
         assert page.goto(url).ok
         assert page.locator("h1").inner_text() == "Rami Elsayed"
         assert page.locator("link[rel=stylesheet]").evaluate("el => !!el.sheet")
+        assert page.locator("nav .brand, nav svg").count() == 0
+        assert page.locator("header h1").count() == 1
         assert page.locator("canvas").count() == 0
         assert "BIRMINGHAM, UK" not in page.locator("header").inner_text()
         assert page.locator("#experience .job").count() == 2
@@ -58,7 +60,33 @@ def check(url):
             assert abs(experience["x"] + experience["width"] - bio["x"] - bio["width"]) <= 1
             if width <= 1440:
                 assert identity["x"] <= 25, (width, identity["x"])
-            print(f"Layout passed at {width}px")
+            project = page.locator(".project-card").bounding_box()
+            project_details = page.locator(".project-details")
+            first = project_details.locator("details").first.bounding_box()
+            last = project_details.locator("details").last.bounding_box()
+            if width > 930:
+                assert abs(first["y"] - project["y"]) <= 1
+                assert abs(last["y"] + last["height"] - project["y"] - project["height"]) <= 1
+                assert abs(first["x"] - bio["x"]) <= 1
+                assert abs(first["width"] - bio["width"]) <= 1
+            else:
+                assert first["y"] >= project["y"] + project["height"]
+                assert abs(first["x"] - project["x"]) <= 1
+                assert abs(first["width"] - project["width"]) <= 1
+
+            engineering = page.locator("#engineering-experience details").all()
+            collapsed_heights = [card.bounding_box()["height"] for card in engineering]
+            for index, card in enumerate(engineering):
+                card.locator("summary").click()
+                assert card.evaluate("el => el.open")
+                assert card.bounding_box()["height"] > collapsed_heights[index]
+                for other_index, other in enumerate(engineering):
+                    if index != other_index:
+                        assert not other.evaluate("el => el.open")
+                        assert abs(other.bounding_box()["height"] - collapsed_heights[other_index]) <= 1
+                card.locator("summary").click()
+                assert not card.evaluate("el => el.open")
+            print(f"Layout and independent expansion passed at {width}px")
 
         summaries = page.locator("summary").all()
         assert len(summaries) == 8  # Two planned-project and six engineering disclosures
