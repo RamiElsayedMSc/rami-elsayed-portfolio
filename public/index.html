@@ -6,7 +6,6 @@
     <title>Rami Elsayed | Software Engineer | MSc Data Science &amp; AI in progress</title>
     <meta name="description" content="Rami Elsayed’s software engineering portfolio featuring .NET, Azure, warehouse systems and data science.">
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/graphics.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -26,13 +25,10 @@
     </nav>
     <main id="main" tabindex="-1">
       <header id="about">
-        <div>
-          <small>BIRMINGHAM, UK</small>
+        <div class="card identity-card">
           <h1>Rami Elsayed</h1>
-          <h2>Software Engineer</h2>
+          <h2 class="role">Software Engineer <span class="role-location">UK</span></h2>
           <span class="specialism">.NET &amp; Azure | MSc Data Science &amp; AI in progress</span>
-          <p>Software engineer with over three years of commercial experience in full-stack application development, backend services, systems integration and database performance. Experience at NEXT includes building and supporting production software for retail and warehouse operations using C#/.NET, Angular, SQL Server and Azure.</p>
-          <p>Current part-time MSc studies in Data Science and Artificial Intelligence at the University of Liverpool build on this engineering foundation, extending it into algorithm selection, data analysis, model evaluation and computational performance.</p>
           <div class="row">
             <a class="btn" download href="assets/documents/Rami_Elsayed_CV.pdf">Download CV ↓</a>
             <a href="https://github.com/RamiElsayedMSc">
@@ -46,28 +42,38 @@
               </svg>LinkedIn</a>
           </div>
         </div>
-        <aside id="experience">
-          <canvas width="1000" height="900" aria-hidden="true"></canvas>
-          <h2>Experience</h2>
+        <div class="card bio-card">
+          <h2>About</h2>
+          <p>Software engineer with over three years of commercial experience in full-stack application development, backend services, systems integration and database performance. Experience at NEXT includes building and supporting production software for retail and warehouse operations using C#/.NET, Angular, SQL Server and Azure.</p>
+          <p>Current part-time MSc studies in Data Science and Artificial Intelligence at the University of Liverpool build on this engineering foundation, extending it into algorithm selection, data analysis, model evaluation and computational performance.</p>
+        </div>
+      </header>
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="card experience-card">
           <div class="job">
-            <small>NEXT</small>
-            <h3>Software Developer</h3>
+            <div class="job-title">
+              <small>NEXT</small>
+              <h3>Software Developer</h3>
+            </div>
             <p>Full-stack development across warehouse management and reporting systems, covering Angular applications, C#/.NET backend services, REST APIs, SQL Server performance, event-driven integrations and Azure deployment pipelines.</p>
           </div>
           <div class="job">
-            <small>OFFICE OF THE PUBLIC GUARDIAN</small>
-            <h3>Casework Administrator</h3>
+            <div class="job-title">
+              <small>OFFICE OF THE PUBLIC GUARDIAN</small>
+              <h3>Casework Administrator</h3>
+            </div>
             <p>Processed power of attorney registrations across multiple casework stages, checking application details, resolving discrepancies and consulting managers on complex cases. Managed around 200 cases per week and halved the individual error rate through an improved review process.</p>
           </div>
-        </aside>
-      </header>
+        </div>
+      </section>
       <section id="projects">
-        <div>
+        <div class="card project-card">
           <small>PLANNED PROJECT</small>
           <h2>Hospitality TV Management System</h2>
           <p>A planned rebuild of a hotel TV management system, designed to enable guest service requests through in-room televisions and centralise access management across rooms and properties.</p>
         </div>
-        <div>
+        <div class="project-details">
           <details>
             <summary>How checkout would work</summary>
             <p>Staff could set a grace period after checkout. A late checkout would extend access, while an expired stay would end the guest’s TV session.</p>
