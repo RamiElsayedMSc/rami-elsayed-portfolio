@@ -44,7 +44,9 @@ def check(url):
             print(f"Layout passed at {width}px")
 
         summaries = page.locator("summary").all()
-        assert len(summaries) == 6
+        assert len(summaries) == 8  # Two planned-project and six engineering disclosures
+        assert page.locator("#projects summary").count() == 2
+        assert page.locator("section").filter(has=page.get_by_role("heading", name="Engineering experience", exact=True)).locator("summary").count() == 6
         for summary in summaries:
             summary.press("Enter")
             assert summary.evaluate("el => el.parentElement.open")
